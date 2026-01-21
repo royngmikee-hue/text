@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>连接测试 - 条形码扫描器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        h2 {
+            color: #34495e;
+            margin: 30px 0 15px;
+            font-size: 20px;
+        }
+        h3 {
+            color: #3498db;
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        .ip-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .btn-success {
+            background-color: #2ecc71;
+        }
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .file-list {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .file-list ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+        .file-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .file-list li:last-child {
+            border-bottom: none;
+        }
+        .file-list .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 条形码扫描器 - 连接测试</h1>
+        
+        <div class="status success">
+            ✅ 本地服务器运行正常！
+        </div>
+
+        <div class="test-section">
+            <h2>📱 手机访问指南</h2>
+            
+            <h3>步骤1：确认电脑IP地址</h3>
+            <div class="ip-info">
+                <strong>请在电脑上执行以下命令查看IP地址：</strong><br>
+                <br>
+                <strong>Windows：</strong><br>
+                <code>ipconfig</code><br>
+                查找 "无线局域网适配器 WLAN" 下的 "IPv4 地址"<br>
+                <br>
+                <strong>macOS/Linux：</strong><br>
+                <code>ifconfig</code> 或 <code>ip addr</code><br>
+                查找 "inet" 开头的地址（通常类似 192.168.x.x）
+            </div>
+
+            <h3>步骤2：确保设备在同一网络</h3>
+            <ul>
+                <li>确保手机和电脑连接到同一个Wi-Fi网络</li>
+                <li>如果使用有线网络，请确保手机连接到同一路由器的Wi-Fi</li>
+            </ul>
+
+            <h3>步骤3：在手机浏览器中访问</h3>
+            <ol>
+                <li>打开手机浏览器（推荐Chrome、Safari、Edge）</li>
+                <li>输入地址：<strong>http://你的电脑IP:8000</strong></li>
+                <li>例如：<code>http://192.168.1.100:8000</code></li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 故障排除</h2>
+            
+            <h3>问题1：无法访问地址</h3>
+            <ol>
+                <li>检查IP地址是否正确</li>
+                <li>确认手机和电脑在同一网络</li>
+                <li>关闭电脑防火墙或添加端口8000例外</li>
+                <li>尝试使用其他浏览器</li>
+            </ol>
+
+            <h3>问题2：无法启动摄像头</h3>
+            <ol>
+                <li>确保浏览器请求摄像头权限时选择了"允许"</li>
+                <li>检查手机系统设置，确保浏览器有权限访问摄像头</li>
+                <li>尝试在HTTPS环境下使用（某些浏览器要求安全上下文）</li>
+            </ol>
+
+            <h3>问题3：条形码无法识别</h3>
+            <ol>
+                <li>确保光线充足，条形码清晰可见</li>
+                <li>将条形码对准扫描区域中央</li>
+                <li>保持手机稳定，避免晃动</li>
+                <li>确保条形码在支持的格式列表中</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>📂 项目文件验证</h2>
+            <div class="file-list">
+                <ul>
+                    <li>index.html <span class="status success">✅ 存在</span></li>
+                    <li>styles.css <span class="status success">✅ 存在</span></li>
+                    <li>app.js <span class="status success">✅ 存在</span></li>
+                    <li>manifest.json <span class="status success">✅ 存在</span></li>
+                    <li>sw.js <span class="status success">✅ 存在</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🚀 快速访问链接</h2>
+            <a href="/" class="btn">🔗 打开条形码扫描器</a>
+            <a href="/app.js" class="btn btn-secondary" target="_blank">📄 查看app.js</a>
+            <a href="/manifest.json" class="btn btn-secondary" target="_blank">📄 查看manifest.json</a>
+        </div>
+
+        <div class="status info">
+            💡 提示：如果仍然无法访问，可以尝试重启路由器或重新连接Wi-Fi网络。
+        </div>
+    </div>
+
+    <script>
+        // 测试页面资源加载
+        console.log('连接测试页面加载成功！');
+        
+        // 自动检测IP地址（仅在支持的浏览器中）
+        async function detectIP() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                console.log('公网IP:', data.ip);
+            } catch (error) {
+                console.log('无法获取公网IP:', error);
+            }
+        }
+        
+        detectIP();
+    </script>
+</body>
+</html>

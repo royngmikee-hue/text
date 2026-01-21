@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>条形码扫描器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <h1>条形码扫描器</h1>
+        
+        <div class="scan-section">
+            <video id="video" autoplay playsinline></video>
+            <div id="scan-region"></div>
+            <button id="scan-btn" class="btn">开始扫描</button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>停止扫描</button>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="barcode-input" placeholder="手动输入条形码">
+            <button id="add-btn" class="btn">添加到表格</button>
+        </div>
+
+        <div class="table-section">
+            <h2>扫描记录</h2>
+            <table id="barcode-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>条形码</th>
+                        <th>扫描时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                </tbody>
+            </table>
+            <div class="table-actions">
+                <button id="clear-btn" class="btn btn-danger">清空表格</button>
+                <button id="export-btn" class="btn btn-success">导出CSV</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

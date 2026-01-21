@@ -1,0 +1,35 @@
+{
+  "name": "条形码扫描器",
+  "short_name": "扫码器",
+  "description": "一个简单易用的手机条形码扫描应用，可以将扫描结果保存到表格并导出CSV",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#3498db",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "开始扫描",
+      "short_name": "扫描",
+      "description": "快速开始条形码扫描",
+      "url": "./?action=scan",
+      "icons": [{ "src": "./icons/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}
